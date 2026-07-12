@@ -1,0 +1,351 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page background */
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #38bdf8 0, #0f172a 40%, #020617 100%);
+  color: #e5e7eb;
+}
+
+/* Center the dashboard */
+.page {
+  max-width: 980px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f9fafb;
+}
+
+.top-right {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  color: #cbd5f5;
+}
+
+/* Layout: two panels */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+/* Shared panel style */
+.focus-panel,
+.tasks-panel {
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(18px);
+  border-radius: 18px;
+  border: 1px solid rgba(248, 250, 252, 0.18);
+  box-shadow:
+    0 22px 50px rgba(15, 23, 42, 0.75),
+    0 0 0 1px rgba(15, 23, 42, 0.7);
+  padding: 18px 18px 16px;
+}
+
+.focus-panel h2,
+.tasks-panel h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+}
+
+/* Focus card */
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Timer display */
+.timer-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#timerLabel {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+#timerTime {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* Timer buttons */
+.timer-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.timer-controls button {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 999px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+}
+
+#startTimerBtn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ecfeff;
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+}
+
+#pauseTimerBtn {
+  background: rgba(30, 64, 175, 0.85);
+  color: #e5e7eb;
+  box-shadow: 0 8px 20px rgba(30, 64, 175, 0.5);
+}
+
+#resetTimerBtn {
+  background: rgba(148, 163, 184, 0.75);
+  color: #0f172a;
+  box-shadow: 0 8px 20px rgba(148, 163, 184, 0.5);
+}
+
+.timer-controls button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.timer-controls button:active {
+  transform: translateY(0);
+}
+
+/* Timer settings */
+.timer-settings {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.timer-settings label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #9ca3af;
+}
+
+.timer-settings input {
+  padding: 5px 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+  font-size: 12px;
+  outline: none;
+}
+
+/* Session stats */
+.session-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.4);
+  color: #cbd5f5;
+}
+
+/* Tasks panel */
+
+/* Input row */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+  font-size: 13px;
+  outline: none;
+}
+
+.input-row input::placeholder {
+  color: #9ca3af;
+}
+
+.input-row input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7);
+}
+
+.input-row button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ecfeff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+}
+
+/* Summary + bar */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+#summaryText {
+  font-size: 13px;
+  color: #cbd5f5;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  overflow: hidden;
+}
+
+#progressFill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #a3e635);
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+  transition: width 0.25s ease-out;
+}
+
+/* Task list */
+#taskList {
+  list-style: none;
+  padding: 0;
+  margin-top: 6px;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+#taskList::-webkit-scrollbar {
+  width: 6px;
+}
+
+#taskList::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.7);
+  border-radius: 999px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  padding: 7px 9px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(31, 41, 55, 0.7);
+  transition: transform 0.1s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.task-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.8);
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(15, 23, 42, 0.98);
+}
+
+.task-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Checkbox */
+.task-info input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #22c55e;
+  cursor: pointer;
+}
+
+/* Task text */
+.task-info span {
+  font-size: 13px;
+  color: #e5e7eb;
+}
+
+/* Completed visual style */
+.task-item.completed .task-info span {
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+/* End-of-day */
+.day-check {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+#endDayBtn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  color: #fffbeb;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(248, 113, 22, 0.4);
+}
+
+#dayMessage {
+  font-size: 12px;
+  text-align: center;
+  min-height: 18px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .page {
+    margin-top: 16px;
+  }
+}

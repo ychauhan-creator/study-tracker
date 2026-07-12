@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top-bar">
+      <div class="logo">Flocus‑style Study</div>
+      <div class="top-right">
+        <span id="greetingText"></span>
+        <span id="todayDate"></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Left: Focus timer -->
+      <section class="focus-panel">
+        <h2>Focus Session</h2>
+
+        <div class="focus-card">
+          <div class="timer-display">
+            <span id="timerLabel">Work</span>
+            <div id="timerTime">25:00</div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="startTimerBtn">Start</button>
+            <button id="pauseTimerBtn">Pause</button>
+            <button id="resetTimerBtn">Reset</button>
+          </div>
+
+          <div class="timer-settings">
+            <label>
+              Work (min)
+              <input id="workMinutesInput" type="number" min="1" value="25">
+            </label>
+            <label>
+              Break (min)
+              <input id="breakMinutesInput" type="number" min="1" value="5">
+            </label>
+          </div>
+
+          <div class="session-stats">
+            <div>
+              Sessions done today: <span id="sessionsCount">0</span>
+            </div>
+            <div>
+              Focus minutes today: <span id="focusMinutes">0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Tasks + progress -->
+      <section class="tasks-panel">
+        <h2>Study Plan</h2>
+
+        <div class="input-row">
+          <input id="subjectInput" type="text" placeholder="Subject (e.g. Maths)">
+          <input id="topicInput" type="text" placeholder="Topic (e.g. Trigonometry)">
+          <button id="addBtn">Add</button>
+        </div>
+
+        <div class="summary">
+          <span id="summaryText">0 completed / 0 total</span>
+          <div class="progress-bar">
+            <div id="progressFill"></div>
+          </div>
+        </div>
+
+        <ul id="taskList"></ul>
+
+        <div class="day-check">
+          <button id="endDayBtn">End Day Check</button>
+          <p id="dayMessage"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
